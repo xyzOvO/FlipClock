@@ -26,7 +26,7 @@ body.idle, body.idle * { cursor: none !important; }
 .grp { display: inline-block; vertical-align: top; white-space: nowrap; }
 
 /* ---------- 翻页卡片（默认深色「真实翻牌」配色，其余风格由 themeCss 覆盖） ---------- */
-.digit { display: inline-block; position: relative; vertical-align: top; width: 136px; height: 200px; margin-right: 10px; }
+.digit { display: inline-block; position: relative; vertical-align: top; width: 136px; height: 200px; margin-right: 10px; perspective: 400px; }
 .digit.last { margin-right: 0; }
 .digit.blank { width: 0; margin-right: 0; overflow: hidden; }
 .digit.blank .card { visibility: hidden; }
@@ -39,8 +39,8 @@ body.idle, body.idle * { cursor: none !important; }
 .card.bottom { bottom: 0; border-radius: 0 0 6px 6px; box-shadow: inset 0 1px 0 #000, inset 0 -1px 0 rgba(255,255,255,.025); }
 .card.top span, .card.flipTop span { top: 0; }
 .card.bottom span, .card.flipBottom span { top: -100px; }
-.card.flipTop { top: 0; border-radius: 6px 6px 0 0; z-index: 4; transform: scaleY(0); transform-origin: bottom center; }
-.card.flipBottom { bottom: 0; border-radius: 0 0 6px 6px; z-index: 4; transform: scaleY(0); transform-origin: top center; }
+.card.flipTop { top: 0; border-radius: 6px 6px 0 0; z-index: 4; transform: rotateX(0deg); transform-origin: center bottom; backface-visibility: hidden; -webkit-backface-visibility: hidden; opacity: 0; }
+.card.flipBottom { bottom: 0; border-radius: 0 0 6px 6px; z-index: 4; transform: rotateX(90deg); transform-origin: center top; backface-visibility: hidden; -webkit-backface-visibility: hidden; opacity: 0; }
 .card.flipTop:after, .card.flipBottom:after { content: ""; position: absolute; left: 0; right: 0; height: 100%; background: #000; opacity: 0; pointer-events: none; }
 .card.flipTop:after { top: 0; }
 .card.flipBottom:after { bottom: 0; }
@@ -48,8 +48,8 @@ body.idle, body.idle * { cursor: none !important; }
 .digit.flipping .flipBottom { animation: flipBottom .28s cubic-bezier(.2,.7,.3,1) .28s forwards; }
 .digit.flipping .flipTop:after { animation: shadeTop .28s linear forwards; }
 .digit.flipping .flipBottom:after { animation: shadeBottom .28s linear .28s forwards; }
-@keyframes flipTop { from { transform: scaleY(1) scaleX(1); } to { transform: scaleY(0) scaleX(.965); } }
-@keyframes flipBottom { from { transform: scaleY(0) scaleX(.965); } to { transform: scaleY(1) scaleX(1); } }
+@keyframes flipTop { from { transform: rotateX(0deg); opacity: 1; } to { transform: rotateX(-90deg); opacity: 0; } }
+@keyframes flipBottom { from { transform: rotateX(90deg); opacity: 0; } to { transform: rotateX(0deg); opacity: 1; } }
 @keyframes shadeTop { from { opacity: 0; } to { opacity: .55; } }
 @keyframes shadeBottom { from { opacity: .55; } to { opacity: 0; } }
 /* !important：压过 animCss 里动态写入的 animation-duration */
