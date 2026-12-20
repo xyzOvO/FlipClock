@@ -217,8 +217,10 @@ body.pos-top .wrow .wc { min-width: 0; margin-right: 4px; }
 #panel .repo a:hover { color: #b6d4ff; border-bottom-color: #8ab4f8; }
 
 /* ---------- 安装到桌面引导 ---------- */
+/* 右上角「安装到桌面」悬浮入口已隐藏：浏览器普通打开、APP 模式、屏保壳一律不显示。
+   JS 仍会给按钮写 inline display，这里用 !important 兜底，避免任何情况下再冒出来。 */
 #installEntry {
-  position: fixed; right: 18px; top: 58px; z-index: 19; display: none;
+  position: fixed; right: 18px; top: 58px; z-index: 19; display: none !important;
   padding: 8px 14px; min-height: 40px; border: 1px solid #4a6da7; border-radius: 6px;
   background: rgba(20,20,20,.85); color: #8ab4f8; font-family: inherit; font-size: 12px;
   cursor: pointer; opacity: .9;
@@ -1338,8 +1340,8 @@ body.shell-mode.shell-note #tipShell { display: block; }
                             window.matchMedia("(display-mode: fullscreen)").matches));
   }
   function installEntryVisible() {
-    if (hasClass(document.body,"shell-mode")) return false;
-    return !inAppMode();
+    /* 右上角「安装到桌面」入口已隐藏：不再按 shell-mode / app-mode 判断，任何模式都不显示 */
+    return false;
   }
   function refreshInstallEntry() {
     $("installEntry").style.display = installEntryVisible() ? "block" : "none";
